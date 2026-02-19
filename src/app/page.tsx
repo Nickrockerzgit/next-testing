@@ -1,11 +1,9 @@
-// BUG: Missing import for useState (IMPORT error)
-import React from 'react';
+// File has logic error but valid syntax for testing
+'use client';
+import React, { useState } from 'react';
 
 export default function Home() {
-  // BUG: Using let instead of const (LINTING error)
-  let title = 'Welcome to Test App';
-  
-  // BUG: useState is not imported (IMPORT error)
+  const title = 'Welcome to Test App';
   const [count, setCount] = useState(0);
   
   // BUG: Incorrect logic - should be count < 10 (LOGIC error)

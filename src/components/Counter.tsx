@@ -1,25 +1,23 @@
 'use client';
 
-import React from 'react';
-// BUG: Missing useState import (IMPORT error)
+import React, { useState } from 'react';
 
 interface CounterProps {
   initialValue: number;
 }
 
 export default function Counter({ initialValue }: CounterProps) {
-  // BUG: useState not imported (IMPORT error)
   const [value, setValue] = useState(initialValue);
   
   const handleIncrement = () => {
-    // BUG: Logic error - missing braces, will decrement instead (LOGIC error)
-    if (value < 100)
+    // BUG: Logic error - decrements instead of increments (LOGIC error)
+    if (value < 100) {
       setValue(value - 1);
+    }
   };
   
   const handleDecrement = () => {
-    // BUG: Let instead of const (LINTING error)
-    let newValue = value - 1;
+    const newValue = value - 1;
     setValue(newValue);
   };
   
